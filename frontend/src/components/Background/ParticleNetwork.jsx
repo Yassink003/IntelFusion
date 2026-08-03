@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react'
+import { useTheme } from '../../context/ThemeContext.jsx'
 
 /**
  * Fond dynamique : réseau de particules + liens (style threat-intel).
  */
 export default function ParticleNetwork() {
   const ref = useRef(null)
+  const { theme } = useTheme()
 
   useEffect(() => {
     const canvas = ref.current
@@ -13,6 +15,11 @@ export default function ParticleNetwork() {
     let raf = 0
     let particles = []
     const COUNT = 55
+
+    function particleRgb() {
+      const raw = getComputedStyle(document.documentElement).getPropertyValue('--particle').trim()
+      return raw || '61, 158, 255'
+    }
 
     function resize() {
       canvas.width = window.innerWidth
@@ -30,6 +37,7 @@ export default function ParticleNetwork() {
     }
 
     function draw() {
+      const rgb = particleRgb()
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i]
@@ -40,7 +48,7 @@ export default function ParticleNetwork() {
 
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-        ctx.fillStyle = 'rgba(232, 145, 74, 0.55)'
+        ctx.fillStyle = `rgba(${rgb}, 0.5)`
         ctx.fill()
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -52,7 +60,7 @@ export default function ParticleNetwork() {
             ctx.beginPath()
             ctx.moveTo(p.x, p.y)
             ctx.lineTo(q.x, q.y)
-            ctx.strokeStyle = `rgba(232, 145, 74, ${0.18 * (1 - dist / 140)})`
+            ctx.strokeStyle = `rgba(${rgb}, ${0.2 * (1 - dist / 140)})`
             ctx.lineWidth = 0.7
             ctx.stroke()
           }
@@ -73,7 +81,7 @@ export default function ParticleNetwork() {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', onResize)
     }
-  }, [])
+  }, [theme])
 
   return (
     <>

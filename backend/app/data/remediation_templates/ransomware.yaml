@@ -1,0 +1,19 @@
+incident_type: ransomware
+description: "Intrusion ransomware — confinement, sauvegardes, non-paiement"
+base_steps:
+  - "Isoler immédiatement les hôtes chiffrés et les partages réseau touchés"
+  - "Préserver les preuves (échantillons, notes de rançon, logs EDR) sans allumer hors isolation"
+  - "Identifier la souche (YARA / VirusTotal) et les vecteurs d'entrée"
+  - "Révoquer sessions admin, reset mots de passe privilégiés, vérifier MFA"
+  - "Restaurer depuis backups immutables testés — ne pas payer la rançon sans validation juridique"
+conditional_steps:
+  - condition: "is_oiv == true"
+    step: "Déclarer l'incident à la DGSSI/maCERT sous le délai prévu par la loi 05-20"
+  - condition: "asset_criticality in ['high', 'critical']"
+    step: "Activer le plan de continuité d'activité (PCA) et la cellule de crise"
+  - condition: "sector == 'sante'"
+    step: "Prioriser la continuité des soins et isoler les systèmes biomédicaux connectés"
+  - condition: "sector == 'finance'"
+    step: "Suspendre les canaux de paiement à risque et auditer les mouvements anormaux"
+  - condition: "involve_personal_data == true"
+    step: "Notification CNDP (loi 09-08) si exfiltration de données personnelles confirmée ou probable"

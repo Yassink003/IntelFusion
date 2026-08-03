@@ -1,0 +1,19 @@
+incident_type: data_leak
+description: "Fuite / exfiltration de données — confinement et notifications"
+base_steps:
+  - "Identifier la source de la fuite (compte compromis, bucket exposé, API, insider)"
+  - "Révoquer les accès concernés et rotation des secrets / tokens"
+  - "Évaluer le volume et la nature des données exposées (PII, secrets métier)"
+  - "Conserver les preuves forensiques et timeline d'exfiltration"
+  - "Communiquer en interne selon le plan de gestion de crise"
+conditional_steps:
+  - condition: "is_oiv == true"
+    step: "Déclarer l'incident à la DGSSI/maCERT sous le délai prévu par la loi 05-20"
+  - condition: "involve_personal_data == true"
+    step: "Notification CNDP (loi 09-08) dans les délais légaux — documenter le périmètre des personnes concernées"
+  - condition: "sector == 'finance'"
+    step: "Informer la conformité bancaire et évaluer l'impact sur les obligations réglementaires"
+  - condition: "sector == 'sante'"
+    step: "Traiter les données de santé comme catégorie sensible — escalade direction médicale / DPO"
+  - condition: "asset_criticality == 'critical'"
+    step: "Notifier la direction générale dans l'heure et préparer une communication externe contrôlée"

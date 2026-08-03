@@ -2,18 +2,23 @@ import { useEffect, useRef, useState } from 'react'
 import client from '../../api/client'
 
 const SUGGESTIONS = [
-  'Que dit le playbook ransomware ?',
-  'Comment escalader un incident critique ?',
-  'Explique la corrélation IOC VIGIL',
+  'Comment détecter un SMS phishing bancaire au Maroc ?',
+  'Explique la corrélation de campagnes de fraude',
+  'Quelles sont les capitales du Maghreb ?',
+  'Écris une fonction Python qui calcule un checksum',
 ]
 
-export default function ChatbotPanel({ floating = false, open, onClose }) {
+export default function ChatbotPanel({ floating = false, embedded = false, open, onClose }) {
   const [messages, setMessages] = useState([
-    { role: 'assistant', content: "Assistant VIGIL RAG — je cite playbooks, rapports et tickets indexés. Posez une question ou escaladez vers un expert." },
+    {
+      role: 'assistant',
+      content:
+        'Assistant IntelFusion (Llama via Groq) — questions cybersécurité (RAG) et questions générales. Posez ce que vous voulez.',
+    },
   ])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
-  const [escalateMsg, setEscalateMsg] = useState('')
+  const [chatMode, setChatMode] = useState('auto') // auto | cyber | general
   const bottomRef = useRef(null)
 
   useEffect(() => {
@@ -27,37 +32,22 @@ export default function ChatbotPanel({ floating = false, open, onClose }) {
     setInput('')
     setLoading(true)
     try {
-      const { data } = await client.post('/chatbot/query', { message: userMsg.content })
+      const { data } = await client.post('/chatbot/query', {
+        message: userMsg.content,
+        mode: chatMode,
+      })
       setMessages((m) => [...m, {
         role: 'assistant',
         content: data.answer,
         confidence: data.confidence,
         sources: data.sources || [],
         flags: data.security_flags,
+        mode: data.mode,
       }])
     } catch {
       setMessages((m) => [...m, { role: 'assistant', content: "Le backend n'est pas joignable." }])
     } finally {
       setLoading(false)
-    }
-  }
-
-  async function escalate() {
-    const summary = messages.map((m) => `${m.role}: ${m.content}`).join('\n').slice(0, 2500)
-    try {
-      const { data } = await client.post('/tickets/escalate', {
-        title: 'Escalade chatbot VIGIL',
-        chat_summary: summary,
-        severity: 'high',
-        preferred_specialty: 'DFIR',
-      })
-      setEscalateMsg(data.message + (data.expert_brief ? `\n\nBrief expert : ${data.expert_brief}` : ''))
-      setMessages((m) => [...m, {
-        role: 'assistant',
-        content: `🚨 ${data.message}\nTicket ${data.ticket_id?.slice(0, 8)} · ${data.priority} · SLA ${data.sla_due_at}`,
-      }])
-    } catch {
-      setEscalateMsg("Échec de l'escalade")
     }
   }
 
@@ -73,11 +63,14 @@ export default function ChatbotPanel({ floating = false, open, onClose }) {
     }
   }
 
+  const modeLabel = { auto: 'Auto', cyber: 'Cyber RAG', general: 'Llama libre' }
+
   const panel = (
     <aside
       className={floating ? 'glass' : undefined}
       style={{
-        width: floating ? 400 : 340,
+        width: floating ? 400 : embedded ? '100%' : 340,
+        height: embedded ? '100%' : undefined,
         ...(floating
           ? {
               position: 'fixed',
@@ -91,22 +84,40 @@ export default function ChatbotPanel({ floating = false, open, onClose }) {
               flexDirection: 'column',
             }
           : {
-              borderLeft: '1px solid var(--border)',
-              background: 'var(--bg-panel)',
+              borderLeft: embedded ? 'none' : '1px solid var(--border)',
+              background: embedded ? 'transparent' : 'var(--bg-panel)',
               display: 'flex',
               flexDirection: 'column',
               flexShrink: 0,
-              backdropFilter: 'blur(16px)',
+              backdropFilter: embedded ? undefined : 'blur(16px)',
             }),
       }}
     >
+      {!embedded && (
       <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <div>
-          <div style={{ fontSize: 14, fontWeight: 600 }}>Assistant VIGIL</div>
-          <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>RAG + Groq · citations</div>
+          <div style={{ fontSize: 14, fontWeight: 600 }}>AI Analyst · Llama</div>
+          <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Groq · cyber RAG ou général</div>
         </div>
-        <div style={{ display: 'flex', gap: 6 }}>
-          <button className="btn-ghost" style={{ padding: '4px 8px', fontSize: 11 }} onClick={escalate} title="Escalader vers expert">⬆</button>
+        <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+          <select
+            value={chatMode}
+            onChange={(e) => setChatMode(e.target.value)}
+            title="Mode de réponse"
+            style={{
+              fontSize: 11,
+              padding: '4px 6px',
+              borderRadius: 8,
+              border: '1px solid var(--border)',
+              background: 'var(--bg-elevated)',
+              color: 'var(--text-secondary)',
+              maxWidth: 110,
+            }}
+          >
+            <option value="auto">Auto</option>
+            <option value="cyber">Cyber RAG</option>
+            <option value="general">Llama libre</option>
+          </select>
           <label className="btn-ghost" style={{ padding: '4px 8px', fontSize: 11, cursor: 'pointer' }}>
             📄
             <input type="file" accept=".txt,.md,.log,.csv" hidden onChange={(e) => uploadDoc(e.target.files?.[0])} />
@@ -116,6 +127,32 @@ export default function ChatbotPanel({ floating = false, open, onClose }) {
           )}
         </div>
       </div>
+      )}
+
+      {embedded && (
+        <div style={{ padding: '8px 16px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+          <select
+            value={chatMode}
+            onChange={(e) => setChatMode(e.target.value)}
+            style={{
+              fontSize: 12,
+              padding: '4px 8px',
+              borderRadius: 8,
+              border: '1px solid var(--border)',
+              background: 'var(--bg-elevated)',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            <option value="auto">Auto (détecte cyber / général)</option>
+            <option value="cyber">Cyber RAG uniquement</option>
+            <option value="general">Llama libre (hors cyber)</option>
+          </select>
+          <label className="btn-ghost" style={{ padding: '4px 8px', fontSize: 11, cursor: 'pointer', flexShrink: 0 }}>
+            Indexer
+            <input type="file" accept=".txt,.md,.log,.csv" hidden onChange={(e) => uploadDoc(e.target.files?.[0])} />
+          </label>
+        </div>
+      )}
 
       <div style={{ flex: 1, overflowY: 'auto', padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
         {messages.map((m, i) => (
@@ -134,9 +171,10 @@ export default function ChatbotPanel({ floating = false, open, onClose }) {
             }}
           >
             {m.content}
-            {m.confidence !== undefined && (
+            {(m.confidence !== undefined || m.mode) && (
               <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 5, fontFamily: 'var(--font-mono)' }}>
-                confiance {(m.confidence * 100).toFixed(0)}%
+                {m.mode ? `${m.mode === 'general' ? 'Llama libre' : m.mode === 'cyber' ? 'Cyber RAG' : m.mode} · ` : ''}
+                {m.confidence !== undefined ? `confiance ${(m.confidence * 100).toFixed(0)}%` : ''}
               </div>
             )}
             {m.sources?.length > 0 && (
@@ -159,8 +197,11 @@ export default function ChatbotPanel({ floating = false, open, onClose }) {
             )}
           </div>
         ))}
-        {loading && <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>Recherche documentaire…</div>}
-        {escalateMsg && <div style={{ fontSize: 11, color: 'var(--teal)', whiteSpace: 'pre-wrap' }}>{escalateMsg}</div>}
+        {loading && (
+          <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+            {chatMode === 'general' ? 'Llama répond…' : 'Analyse en cours…'}
+          </div>
+        )}
         <div ref={bottomRef} />
       </div>
 
@@ -176,7 +217,7 @@ export default function ChatbotPanel({ floating = false, open, onClose }) {
 
       <div style={{ padding: 12, borderTop: '1px solid var(--border)', display: 'flex', gap: 8 }}>
         <input
-          placeholder="Question CTI / playbook…"
+          placeholder={chatMode === 'general' ? 'Question libre (Llama)…' : chatMode === 'cyber' ? 'Question CTI / playbook…' : `Question (${modeLabel[chatMode]})…`}
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && send()}
@@ -206,7 +247,8 @@ export function ChatFab({ open, onToggle }) {
         padding: 0,
         boxShadow: 'var(--glow)',
       }}
-      aria-label="Ouvrir le chatbot"
+      aria-label="Ouvrir AI Analyst"
+      title="AI Analyst · Llama"
     >
       {open ? '✕' : '✦'}
     </button>

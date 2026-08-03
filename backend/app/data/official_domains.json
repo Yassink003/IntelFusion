@@ -1,0 +1,133 @@
+{
+  "version": "1.0",
+  "description": "Domaines officiels / raccourcis légitimes — Maroc & marques majeures",
+  "brands": [
+    {
+      "id": "orange_ma",
+      "name": "Orange Maroc",
+      "aliases": ["orange", "yoxo", "oran.ge", "orange maroc"],
+      "category": "telecom",
+      "domains": ["oran.ge", "orange.ma", "orange.com", "orange.fr", "oo.orange.fr", "boutique.orange.ma"]
+    },
+    {
+      "id": "iam",
+      "name": "Maroc Telecom",
+      "aliases": ["iam", "maroc telecom", "iam.ma"],
+      "category": "telecom",
+      "domains": ["iam.ma", "iam.net.ma", "mt.ma"]
+    },
+    {
+      "id": "inwi",
+      "name": "Inwi",
+      "aliases": ["inwi"],
+      "category": "telecom",
+      "domains": ["inwi.ma", "inwi.com"]
+    },
+    {
+      "id": "attijari",
+      "name": "Attijariwafa Bank",
+      "aliases": ["attijari", "attijariwafa", "wafa bank", "awb", "wafacash"],
+      "category": "bank",
+      "domains": ["attijariwafabank.com", "attijariwafa.com", "wafacash.com", "wafaassurance.ma"]
+    },
+    {
+      "id": "cih",
+      "name": "CIH Bank",
+      "aliases": ["cih", "cih bank"],
+      "category": "bank",
+      "domains": ["cihbank.ma", "cih.ma"]
+    },
+    {
+      "id": "boa",
+      "name": "Bank Of Africa",
+      "aliases": ["bank of africa", "boa", "bmce"],
+      "category": "bank",
+      "domains": ["bankofafrica.ma", "bmcebank.ma"]
+    },
+    {
+      "id": "barid",
+      "name": "Al Barid Bank",
+      "aliases": ["barid bank", "al barid", "barid"],
+      "category": "bank",
+      "domains": ["albaridbank.ma", "baridbank.ma", "poste.ma"]
+    },
+    {
+      "id": "bank_al_maghrib",
+      "name": "Bank Al-Maghrib",
+        "aliases": [
+        "bank al-maghrib",
+        "bank al maghrib",
+        "bankalmaghrib",
+        "bank-al-maghrib",
+        "banque al maghrib",
+        "banque centrale"
+      ],
+      "category": "bank",
+      "domains": ["bkam.ma", "bankalmaghrib.ma"]
+    },
+    {
+      "id": "macert",
+      "name": "maCERT / DGSSI",
+      "aliases": ["macert", "dgssi", "ma cert"],
+      "category": "gov",
+      "domains": ["dgssi.gov.ma", "dgssi.ma"]
+    },
+    {
+      "id": "cnss",
+      "name": "CNSS",
+      "aliases": ["cnss"],
+      "category": "gov",
+      "domains": ["cnss.ma"]
+    },
+    {
+      "id": "dgi",
+      "name": "DGI",
+      "aliases": ["dgi", "impots", "impôts"],
+      "category": "gov",
+      "domains": ["tax.gov.ma", "dgipr.ma"]
+    },
+    {
+      "id": "amana",
+      "name": "Amana",
+      "aliases": ["amana", "chronopost"],
+      "category": "delivery",
+      "domains": ["amana.ma", "chronopost.ma"]
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "aliases": ["whatsapp", "wa.me"],
+      "category": "social",
+      "domains": ["whatsapp.com", "wa.me", "whatsapp.net"]
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook / Meta",
+      "aliases": ["facebook", "meta", "instagram"],
+      "category": "social",
+      "domains": ["facebook.com", "fb.com", "fb.me", "instagram.com", "meta.com"]
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "aliases": ["google", "gmail", "youtube"],
+      "category": "tech",
+      "domains": ["google.com", "gmail.com", "youtu.be", "youtube.com", "goo.gl"]
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "aliases": ["apple", "icloud"],
+      "category": "tech",
+      "domains": ["apple.com", "icloud.com", "appstore.com"]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "aliases": ["microsoft", "outlook", "office", "azure"],
+      "category": "tech",
+      "domains": ["microsoft.com", "outlook.com", "office.com", "live.com", "azure.com"]
+    }
+  ],
+  "trusted_shorteners": ["oran.ge", "bit.ly", "t.co", "goo.gl", "ow.ly", "tinyurl.com", "buff.ly"]
+}

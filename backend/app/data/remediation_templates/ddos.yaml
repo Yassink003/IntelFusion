@@ -1,0 +1,19 @@
+incident_type: ddos
+description: "Attaque par déni de service — mitigation et continuité"
+base_steps:
+  - "Activer les mitigations anti-DDoS (ISP / scrubbing / WAF rate-limit)"
+  - "Identifier le vecteur (L3/L4 volumétrique vs L7 applicatif)"
+  - "Basculer vers le mode dégradé / CDN / IP de secours si nécessaire"
+  - "Conserver les captures NetFlow / logs pour analyse post-mortem"
+  - "Coordonner avec l'opérateur télécom / hébergeur"
+conditional_steps:
+  - condition: "is_oiv == true"
+    step: "Déclarer l'incident à la DGSSI/maCERT sous le délai prévu par la loi 05-20"
+  - condition: "sector == 'telecom'"
+    step: "Activer les procédures d'interconnexion et notifier les partenaires d'infrastructure"
+  - condition: "sector == 'finance'"
+    step: "Prioriser la disponibilité des canaux de paiement et des apps bancaires mobiles"
+  - condition: "asset_criticality == 'critical'"
+    step: "Activer la cellule de crise et communiquer un statut aux parties prenantes dans l'heure"
+  - condition: "involve_personal_data == true"
+    step: "Vérifier qu'aucune exfiltration n'accompagne l'attaque (smokescreen) — sinon piste data_leak"

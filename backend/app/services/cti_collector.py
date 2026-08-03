@@ -1,4 +1,4 @@
-"""
+﻿"""
 Collecteur CTI : agrege des flux de threat intelligence (CVE/NVD, MISP,
 VirusTotal, OTX AlienVault...).
 """
@@ -23,8 +23,7 @@ GEO_NODES = [
     {"label": "Tokyo", "country": "JP", "lat": 35.6762, "lng": 139.6503, "x": 86, "y": 34},
     {"label": "Sydney", "country": "AU", "lat": -33.8688, "lng": 151.2093, "x": 88, "y": 72},
     {"label": "Toronto", "country": "CA", "lat": 43.6532, "lng": -79.3832, "x": 26, "y": 30},
-    {"label": "São Paulo", "country": "BR", "lat": -23.5505, "lng": -46.6333, "x": 32, "y": 68},
-    {"label": "Casablanca", "country": "MA", "lat": 33.5731, "lng": -7.5898, "x": 44, "y": 40},
+    {    "label": "São Paulo", "country": "BR", "lat": -23.5505, "lng": -46.6333, "x": 32, "y": 68},    {"label": "Casablanca", "country": "MA", "lat": 33.5731, "lng": -7.5898, "x": 44, "y": 40},
 ]
 
 
@@ -86,7 +85,7 @@ def demo_events() -> list[dict]:
             "source": random.choice(["NVD", "MISP", "OTX"]),
             "cve_id": cve_id,
             "title": f"{cve_id} — {title}",
-            "description": f"{title}. Indicateurs corrélés par VIGIL CTI. Correction vendor attendue.",
+            "description": f"{title}. Indicateurs corrélés par IntelFusion CTI. Correction vendor attendue.",
             "severity": severity,
             "collected_at": datetime.utcnow() - timedelta(hours=i * 3),
         }))
@@ -121,7 +120,7 @@ def collect_all() -> list[dict]:
         e.setdefault("stix_labels", "vulnerability,indicator")
         e.setdefault("asset", "infrastructure")
     if not events:
-        logger.info("Aucune source CTI joignable — chargement des événements de démo.")
+        logger.info("Aucune source CTI joignable â€” chargement des Ã©vÃ©nements de dÃ©mo.")
         events = demo_events()
         for e in events:
             e.setdefault("stix_labels", "vulnerability,indicator")

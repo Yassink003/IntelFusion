@@ -18,3 +18,8 @@ loguru==0.7.2
 yara-python==4.5.1
 presidio-analyzer==2.2.355
 python-dotenv==1.0.1
+reportlab==4.2.5
+rapidfuzz==3.10.1
+beautifulsoup4==4.12.3
+apscheduler==3.10.4
+PyYAML==6.0.2

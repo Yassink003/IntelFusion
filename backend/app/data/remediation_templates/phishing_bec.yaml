@@ -1,0 +1,17 @@
+incident_type: phishing_bec
+description: "Phishing / Business Email Compromise — containment messagerie"
+base_steps:
+  - "Bloquer l'expéditeur, les URL et les pièces jointes sur la passerelle mail"
+  - "Retracer les clics / ouvertures via logs proxy et messagerie"
+  - "Forcer reset MFA et mots de passe des comptes exposés"
+  - "Chercher les IOC (domaines, hashes) dans les outils CTI / Maroc NT"
+  - "Diffuser un avis utilisateurs et un rappel anti-phishing"
+conditional_steps:
+  - condition: "is_oiv == true"
+    step: "Déclarer l'incident à la DGSSI/maCERT si compromission avérée d'un SI OIV (loi 05-20)"
+  - condition: "sector == 'finance'"
+    step: "Geler / vérifier les ordres de virement récents et les changements d'IBAN bénéficiaires"
+  - condition: "involve_personal_data == true"
+    step: "Évaluer notification CNDP (loi 09-08) si données personnelles collectées via le leurre"
+  - condition: "asset_criticality in ['high', 'critical']"
+    step: "Auditer les règles de délégation / forwarding mail et les boîtes partagées sensibles"

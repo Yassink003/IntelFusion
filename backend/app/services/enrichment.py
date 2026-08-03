@@ -1,4 +1,4 @@
-"""
+﻿"""
 Enrichissement CTI : VirusTotal, OTX AlienVault, MISP + corrélation IOC.
 Fonctionne avec clés API ; sinon mode démo déterministe pour la UI.
 """
@@ -58,7 +58,7 @@ def _demo_enrichment(ioc: str, ioc_type: str) -> dict:
     risk = int(digest[:2], 16) % 100
     severity = "critical" if risk > 85 else "high" if risk > 65 else "medium" if risk > 40 else "low"
     return {
-        "source": "VIGIL-Demo",
+        "source": "IntelFusion-Demo",
         "malicious": risk > 65,
         "score": risk,
         "severity": severity,

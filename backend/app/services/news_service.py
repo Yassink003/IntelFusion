@@ -1,4 +1,4 @@
-"""
+﻿"""
 Flux d'actualités cybersécurité via flux RSS publics.
 """
 from datetime import datetime
@@ -56,7 +56,7 @@ def fetch_security_news(limit: int = 20) -> list[dict]:
             "title": "Vague d'attaques ransomware ciblant les PME européennes",
             "summary": "Plusieurs groupes APT exploitent des vulnérabilités non patchées sur des VPN d'entreprise.",
             "link": "https://thehackernews.com/",
-            "source": "VIGIL Intel",
+            "source": "IntelFusion News",
             "published_at": datetime.utcnow().isoformat(),
         },
         {
@@ -64,7 +64,7 @@ def fetch_security_news(limit: int = 20) -> list[dict]:
             "title": "Nouvelle campagne de phishing via factures PDF malveillantes",
             "summary": "Les pièces jointes embarquent un loader Cobalt Strike. Vérifiez les domaines d'expéditeur.",
             "link": "https://krebsonsecurity.com/",
-            "source": "VIGIL Intel",
+            "source": "IntelFusion News",
             "published_at": datetime.utcnow().isoformat(),
         },
         {
@@ -72,7 +72,7 @@ def fetch_security_news(limit: int = 20) -> list[dict]:
             "title": "CERT-FR alerte sur une faille critique dans des solutions SSO",
             "summary": "Mise à jour urgente recommandée. Score CVSS 9.8, exploitation active confirmée.",
             "link": "https://www.cert.ssi.gouv.fr/",
-            "source": "VIGIL Intel",
+            "source": "IntelFusion News",
             "published_at": datetime.utcnow().isoformat(),
         },
     ][:limit]
